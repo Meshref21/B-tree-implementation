@@ -329,7 +329,7 @@ public:
             InternalNode<Type, Ord>* internal = static_cast<InternalNode<Type, Ord>*>(current);
 
             int i = 0;
-            while (i < current->num_keys) // style fix: moved '&& value > current->key[i]' inside loop as break
+            while (i < current->num_keys)
             {
                 if (value <= current->key[i]) break;
                 i++;
@@ -358,12 +358,13 @@ public:
         }
 
         int i = 0;
-        while (i < current->num_keys) // style fix: moved '&& value > current->key[i]' inside loop as break
+        while (i < current->num_keys) 
         {
             if (value <= current->key[i]) break;
             i++;
         }
 
+        //Duplicate
         if (i < current->num_keys)
         {
             if(current->key[i] == value) return;
